@@ -1,0 +1,11 @@
+click==7.1.2
+cloudpickle==1.6.0
+dask==2020.12.0
+distributed==2020.12.0
+koalas==1.5.0
+numpy==1.19.4
+pandas==1.1.5
+psutil==5.7.3
+pyspark==3.0.1
+scipy==1.5.4
+tqdm==4.54.1
