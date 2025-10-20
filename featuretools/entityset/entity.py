@@ -228,22 +228,17 @@ class Entity(object):
         """
         variables = []
         variable_types = variable_types.copy() or {}
-        string_to_class_map = find_variable_types()
         # TODO: Remove once Text has been removed from variable types
         string_to_class_map[Text.type_string] = Text
         for vid in variable_types.copy():
-            vtype = variable_types[vid]
             if isinstance(vtype, str):
                 if vtype in string_to_class_map:
                     variable_types[vid] = string_to_class_map[vtype]
                 else:
-                    variable_types[vid] = string_to_class_map['unknown']
                     warnings.warn("Variable type {} was unrecognized, Unknown variable type was used instead".format(vtype))
 
         if index not in variable_types:
             variable_types[index] = vtypes.Index
-
-        link_vars = get_linked_vars(self)
         inferred_variable_types = infer_variable_types(self.df,
                                                        link_vars,
                                                        variable_types,
@@ -263,9 +258,6 @@ class Entity(object):
         # convert data once we've inferred
         self.df = convert_all_variable_data(df=self.df,
                                             variable_types=inferred_variable_types)
-        # make sure index is at the beginning
-        index_variable = [v for v in variables
-                          if v.id == index][0]
         self.variables = [index_variable] + [v for v in variables
                                              if v.id != index]
 

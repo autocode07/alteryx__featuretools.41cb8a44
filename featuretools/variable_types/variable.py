@@ -244,13 +244,8 @@ class Numeric(Variable):
         super(Numeric, self).__init__(id, entity, name=name)
 
     def to_data_description(self):
-        description = super(Numeric, self).to_data_description()
-        description['type'].update({
-            'range': self.range,
-            'start_inclusive': self.start_inclusive,
-            'end_inclusive': self.end_inclusive,
-        })
-        return description
+        """TODO: Implement this function"""
+        pass
 
 
 class Index(Variable):

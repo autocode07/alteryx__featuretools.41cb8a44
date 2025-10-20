@@ -844,7 +844,8 @@ class Or(TransformPrimitive):
     description_template = "whether {} is true or {} is true"
 
     def get_function(self):
-        return np.logical_or
+        """TODO: Implement this function"""
+        pass
 
     def generate_name(self, base_feature_names):
         return "OR(%s, %s)" % (base_feature_names[0], base_feature_names[1])
